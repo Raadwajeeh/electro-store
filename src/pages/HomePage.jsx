@@ -1,24 +1,11 @@
-import { useEffect, useState } from "react";
 import Hero from "../components/Hero";
 import ProductCard from "../components/ProductCard";
 import CategoriesSection from "../components/CategoriesSection";
-import { getProducts } from "../services/productService";
+import { useProducts } from "../hooks/useProducts";
 import { Link } from "react-router-dom";
 
 function HomePage({ onAddToCart }) {
-  const [products, setProducts] = useState([]);
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    async function loadProducts() {
-      const productsFromApi = await getProducts();
-
-      setProducts(productsFromApi);
-      setLoading(false);
-    }
-
-    loadProducts();
-  }, []);
+  const { products, loading, error } = useProducts();
 
   const featuredProducts = products.slice(0, 3);
 
@@ -37,17 +24,16 @@ function HomePage({ onAddToCart }) {
             <p className="text-center text-xl font-semibold">
               Loading featured products...
             </p>
+          ) : error ? (
+            <p role="alert" className="text-center text-xl font-semibold">
+              Products could not be loaded. Please try again later.
+            </p>
           ) : (
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
               {featuredProducts.map((product) => (
                 <ProductCard
                   key={product.id}
                   product={product}
-                  image={product.image}
-                  category={product.category}
-                  title={product.title}
-                  description={product.description}
-                  price={product.price}
                   onAddToCart={onAddToCart}
                 />
               ))}

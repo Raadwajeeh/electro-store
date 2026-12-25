@@ -1,26 +1,23 @@
-import { useEffect, useState } from "react";
 import ProductCard from "../components/ProductCard";
-import { getProducts } from "../services/productService";
+import { useProducts } from "../hooks/useProducts";
 
 function ProductsPage({ onAddToCart }) {
-  const [products, setProducts] = useState([]);
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    async function loadProducts() {
-      const productsFromApi = await getProducts();
-
-      setProducts(productsFromApi);
-      setLoading(false);
-    }
-
-    loadProducts();
-  }, []);
+  const { products, loading, error } = useProducts();
 
   if (loading) {
     return (
       <div className="min-h-screen flex items-center justify-center">
         <h1 className="text-3xl font-bold">Loading products...</h1>
+      </div>
+    );
+  }
+
+  if (error) {
+    return (
+      <div className="min-h-screen flex items-center justify-center px-4">
+        <p role="alert" className="text-xl font-semibold text-center">
+          Products could not be loaded. Please try again later.
+        </p>
       </div>
     );
   }
@@ -37,11 +34,6 @@ function ProductsPage({ onAddToCart }) {
             <ProductCard
               key={product.id}
               product={product}
-              image={product.image}
-              category={product.category}
-              title={product.title}
-              description={product.description}
-              price={product.price}
               onAddToCart={onAddToCart}
             />
           ))}
