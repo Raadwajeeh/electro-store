@@ -76,7 +76,7 @@ function ProductDetailsPage({ onAddToCart }) {
             </p>
 
             <p className="text-3xl md:text-4xl font-bold mb-8">
-              €{product.price}
+              €{product.price.toFixed(2)}
             </p>
 
             <button

@@ -10,13 +10,11 @@ function App() {
   const [cart, setCart] = useState([]);
 
   function handleAddToCart(product) {
-    console.log(product);
-    setCart([...cart, product]);
+    setCart((current) => [...current, product]);
   }
 
   function handleRemoveFromCart(indexToRemove) {
-    const updatedCart = cart.filter((item, index) => index !== indexToRemove);
-    setCart(updatedCart);
+    setCart((current) => current.filter((_, index) => index !== indexToRemove));
   }
 
   return (

@@ -1,17 +1,11 @@
 import { Link } from "react-router-dom";
 
-function ProductCard({
-  product,
-  image,
-  category,
-  title,
-  description,
-  price,
-  onAddToCart,
-}) {
+function ProductCard({ product, onAddToCart }) {
+  const { id, image, category, title, description, price } = product;
+
   return (
     <div className="bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-2xl transition flex flex-col h-full">
-      <Link to={`/product/${product.id}`} className="bg-white h-64 flex items-center justify-center p-6">
+      <Link to={`/product/${id}`} className="bg-white h-64 flex items-center justify-center p-6">
         <img
           src={image}
           alt={title}
@@ -24,7 +18,7 @@ function ProductCard({
           {category}
         </p>
 
-        <Link to={`/product/${product.id}`}>
+        <Link to={`/product/${id}`}>
           <h3 className="text-lg font-bold text-zinc-900 mb-2 hover:text-blue-500 line-clamp-2">
             {title}
           </h3>
@@ -37,13 +31,13 @@ function ProductCard({
         <div className="mt-auto">
           <div className="flex items-center justify-between mb-4">
             <span className="text-2xl font-bold text-zinc-900">
-              €{price}
+              €{price.toFixed(2)}
             </span>
           </div>
 
           <div className="grid grid-cols-2 gap-3">
             <Link
-              to={`/product/${product.id}`}
+              to={`/product/${id}`}
               className="text-center border border-zinc-300 hover:border-blue-500 px-4 py-2 rounded-lg font-semibold"
             >
               Details
