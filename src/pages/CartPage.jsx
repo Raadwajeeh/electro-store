@@ -47,7 +47,7 @@ function CartPage({ cart, onRemoveFromCart }) {
               </div>
 
               <div className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4">
-                <span className="text-xl font-bold">€{item.price}</span>
+                <span className="text-xl font-bold">€{item.price.toFixed(2)}</span>
 
                 <button
                   onClick={() => onRemoveFromCart(index)}
