@@ -6,15 +6,19 @@ function ProductDetailsPage({ onAddToCart }) {
   const { id } = useParams();
   const [product, setProduct] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [failed, setFailed] = useState(false);
 
   useEffect(() => {
     async function loadProduct() {
       setLoading(true);
+      setFailed(false);
+      setProduct(null);
       try {
         const productFromApi = await getProductById(id);
         setProduct(productFromApi);
       } catch (error) {
         console.error("Failed to fetch product:", error);
+        setFailed(true);
       } finally {
         setLoading(false);
       }
@@ -37,7 +41,7 @@ function ProductDetailsPage({ onAddToCart }) {
     return (
       <div className="max-w-7xl mx-auto px-4 py-12 flex flex-col justify-center items-center gap-6 min-h-[50vh]">
         <h1 className="text-3xl md:text-4xl font-bold text-center">
-          Product not found
+          {failed ? "Product could not be loaded" : "Product not found"}
         </h1>
         <Link to="/products" className="bg-blue-500 hover:bg-blue-600 text-white px-6 py-3 rounded-lg">
           Back to products
