@@ -4,6 +4,8 @@ A responsive electronics storefront built with React. Products come from the pub
 
 This is a front-end practice project. There is no real checkout or payment.
 
+![Homepage of Electro Store](docs/screenshot.webp)
+
 ## Features
 
 - Home page with featured products
